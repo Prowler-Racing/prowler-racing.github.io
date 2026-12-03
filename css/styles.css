@@ -185,6 +185,16 @@ strong { font-weight: 600; color: inherit; }
  * Only under html.motion (set in <head> unless reduced motion is asked for), so nothing hides without it. */
 .motion [data-m~="head"] { clip-path: inset(-0.3em 100% -0.3em 0); }
 .motion [data-m~="media"], .motion [data-m~="field"] { clip-path: inset(0 100% 0 0); }
+/* the opening: on black, the orange line is drawn left to right, then the black parts from it, up and down,
+ * and the orange of the hero is there between: the field grows out of the line. --seam (set by main.js) puts
+ * the line in the middle of the orange the visitor will see. Shown only under html.intro-on (decided in <head>). */
+.intro { display: none; }
+.intro-on { overflow: hidden; }
+.intro-on .intro { display: block; position: fixed; inset: 0; z-index: var(--z-modal); pointer-events: none; }
+.intro__panel { position: absolute; left: 0; right: 0; background: var(--color-paper); }
+.intro__panel--top { top: 0; height: var(--seam, 50%); }
+.intro__panel--bottom { top: var(--seam, 50%); bottom: 0; }
+.intro__line { position: absolute; left: 0; right: 0; top: var(--seam, 50%); height: 2px; margin-top: -1px; background: var(--color-field); transform: scaleX(0); transform-origin: 0 50%; }
 /* cards (the four parts, outreach events, team members) only fade, one after another along the row */
 .motion [data-m~="card"] { opacity: 0; }
 /* the reading sections type themselves as you scroll: main.js splits each paragraph into letters (--c is the
