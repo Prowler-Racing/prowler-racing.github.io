@@ -6,6 +6,7 @@ const PROJECT = process.env.SANITY_PROJECT_ID || '4ste5ykk'
 const DATASET = process.env.SANITY_DATASET || 'production'
 const OUT = '_site'
 
+const curly = (s) => s.replace(/(\w)'(\w)/g, '$1\u2019$2')
 const esc = (s = '') => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 async function query(groq) {
@@ -31,15 +32,16 @@ const EVENTS = `*[_type=="outreachEvent"]|order(date desc){title,date,descriptio
 const SPONSORS = `*[_type=="sponsor"]|order(order asc){name,url,tier,logo${IMG}}`
 
 // ---- renderers ----
-const img = (i, {w = 1200, cls = '', lazy = true, fallbackAlt = ''} = {}) => {
+const img = (i, {w = 1200, cls = '', lazy = true, fallbackAlt = '', sizes = ''} = {}) => {
   if (!i?.url) return ''
   const dims = i.width && i.height ? ` width="${i.width}" height="${i.height}"` : ''
-  return `<img${cls ? ` class="${cls}"` : ''} src="${i.url}?w=${w}&auto=format" alt="${esc(i.alt || fallbackAlt)}"${dims}${lazy ? ' loading="lazy"' : ''}>`
+  const set = sizes ? ` srcset="${[640, 1024, 1600, 2400].filter((x) => !i.width || x <= i.width * 1.5).map((x) => `${i.url}?w=${x}&auto=format ${x}w`).join(', ')}" sizes="${sizes}"` : ''
+  return `<img${cls ? ` class="${cls}"` : ''} src="${i.url}?w=${w}&auto=format"${set} alt="${esc(i.alt || fallbackAlt)}"${dims}${lazy ? ' loading="lazy"' : ' fetchpriority="high"'}>`
 }
 
 const spans = (children = [], defs = []) =>
   children.map((c) => {
-    let t = esc(c.text)
+    let t = curly(esc(c.text))
     for (const m of c.marks || []) {
       if (m === 'strong') t = `<strong>${t}</strong>`
       else if (m === 'em') t = `<em>${t}</em>`
@@ -52,9 +54,9 @@ const spans = (children = [], defs = []) =>
   }).join('')
 
 const paragraphs = (blocks = [], cls = 'lead') =>
-  blocks.filter((b) => b._type === 'block').map((b) => `<p class="${cls}">${spans(b.children, b.markDefs)}</p>`).join('\n      ')
+  blocks.filter((b) => b._type === 'block').map((b) => `<p${cls ? ` class="${cls}"` : ''}>${spans(b.children, b.markDefs)}</p>`).join('\n      ')
 
-const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+const inline = (s) => curly(esc(s)).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
 
 const fmtDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC'})
 
@@ -62,58 +64,56 @@ function render(tpl, data) {
   const get = (path) => path.split('.').reduce((o, k) => o?.[k], data.settings)
   const special = {
     jsonld: () => JSON.stringify({'@context': 'https://schema.org', '@type': 'SportsTeam', name: get('site.name'), description: get('site.metaDescription'), sport: 'STEM Racing'}),
-    'hero.image': () => img(get('hero.image'), {w: 2400, lazy: false}),
-    'story.body': () => paragraphs(get('story.body')),
-    'story.image': () => img(get('story.image'), {w: 800, cls: 'img--contain img--logo'}),
-    'tiger.body': () => paragraphs(get('tiger.body')),
-    'tiger.image': () => img(get('tiger.image'), {w: 1400}),
-    'tiger.credit': () => (get('tiger.credit') ? `<figcaption class="credit">${esc(get('tiger.credit'))}</figcaption>` : ''),
+    // Hero falls back to the team group photo until a hero image is uploaded in the Studio.
+    'hero.image': () => img(get('hero.image')?.url ? get('hero.image') : get('team.groupPhoto'), {w: 2400, lazy: false, sizes: '(min-width: 90rem) 1312px, 100vw'}),
+    'story.body': () => paragraphs(get('story.body'), ''),
+    'story.image': () => img(get('story.image'), {w: 800}),
+    'tiger.body': () => paragraphs(get('tiger.body'), ''),
+    'tiger.image': () => img(get('tiger.image'), {w: 1400, sizes: '(min-width: 90rem) 1312px, 100vw'}),
+    'tiger.credit': () => (get('tiger.credit') ? `<figcaption class="caption">${esc(get('tiger.credit'))}</figcaption>` : ''),
     events: () =>
-      data.events.map((e) => `      <article class="event">
-        <figure class="media"><div class="ph">${img(e.photo, {w: 1200, fallbackAlt: e.title})}</div></figure>
-        <div class="event__body">
-          ${e.date ? `<time class="event__date" datetime="${esc(e.date)}">${fmtDate(e.date)}</time>` : '<time class="event__date">Date to be added</time>'}
-          <h3 class="h3">${esc(e.title)}</h3>
-          <p>${inline(e.description)}</p>
-        </div>
-      </article>`).join('\n'),
+      data.events.map((e) => `      <li class="frame">
+        <figure class="frame__pic" data-slot="event">${img(e.photo, {w: 800, fallbackAlt: e.title})}${e.date ? `<time class="imprint" datetime="${esc(e.date)}" data-keep>${esc(e.date)}</time>` : ''}</figure>
+        <h3>${esc(e.title)}</h3>
+        ${e.date ? `<time class="frame__date" datetime="${esc(e.date)}">${fmtDate(e.date)}</time>` : '<time class="frame__date">Date to be added</time>'}
+        <p>${inline(e.description)}</p>
+      </li>`).join('\n'),
     upcoming: () => {
       const o = get('outreach')
       if (!o?.showUpcoming) return ''
-      return `      <article class="event event--next">
-        <figure class="media"><div class="ph ph--empty">${img(o.upcomingImage, {w: 800, cls: 'img--contain'})}</div></figure>
-        <div class="event__body">
-          <time class="event__date">${esc(o.upcomingDate)}</time>
-          <h3 class="h3">${esc(o.upcomingTitle)}</h3>
-          <p>${esc(o.upcomingText)}</p>
-        </div>
-      </article>`
+      return `      <li class="frame frame--next">
+        <figure class="frame__pic frame__pic--next">${img(o.upcomingImage, {w: 800})}</figure>
+        <h3>${esc(o.upcomingTitle)}</h3>
+        <time class="frame__date">${esc(o.upcomingDate)}</time>
+        <p>${esc(o.upcomingText)}</p>
+      </li>`
     },
     'socials.links': () =>
-      (get('socials.links') || []).map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener"><span>${esc(l.label)}</span></a></li>`).join(''),
+      (get('socials.links') || []).map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join(''),
     'team.photo': () => {
+      // Shown here only when the hero has its own image; otherwise the hero already carries it.
       const p = get('team.groupPhoto')
-      return p?.url ? `<figure class="team__photo">${img(p, {w: 1800})}</figure>` : ''
+      return p?.url && get('hero.image')?.url ? `<figure class="photo team__photo" data-slot="team">${img(p, {w: 1800})}</figure>` : ''
     },
     roster: () =>
-      data.team.map((p) => `      <li><article class="card">
-        <div class="card__portrait"><div class="ph">${img(p.portrait, {w: 600, fallbackAlt: p.name}) || '<span>Portrait</span>'}</div></div>
-        <div class="card__body">
-          <p class="card__role">${esc(p.role)}</p>
-          <h3 class="card__name">${esc(p.name)}</h3>
-          <p>${inline(p.description)}</p>
-        </div>
-      </article></li>`).join('\n'),
+      data.team.map((p) => `      <li class="member">
+        <figure class="photo member__portrait" data-slot="portrait">${img(p.portrait, {w: 700, fallbackAlt: p.name})}</figure>
+        <h3>${esc(p.name)}</h3>
+        <p class="member__role">${esc(p.role)}</p>
+        <p class="member__note">${inline(p.description)}</p>
+      </li>`).join('\n'),
     sponsors: () =>
-      data.sponsors.map((s) => `      <a class="sponsor" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.name)}">
+      data.sponsors.length
+        ? `    <ul class="sponsor-list">\n${data.sponsors.map((s) => `      <li><a class="sponsor" href="${esc(s.url)}" target="_blank" rel="noopener">
         ${img(s.logo, {w: 400, cls: 'sponsor__logo', fallbackAlt: s.name})}
-      </a>`).join('\n'),
+      </a></li>`).join('\n')}\n    </ul>`
+        : `    <p class="pending">Coming soon</p>`,
     'contact.links': () => {
       const c = get('contact') || {}
       const lines = []
-      if (c.instagramUrl) lines.push(`Instagram: <a href="${esc(c.instagramUrl)}" target="_blank" rel="noopener">${esc(c.instagramHandle || c.instagramUrl)}</a>`)
-      if (c.email) lines.push(`Email: <a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`)
-      return lines.length ? `<p class="lead contact__links">${lines.join('<br>')}</p>` : ''
+      if (c.email) lines.push(`<div><dt>Email</dt><dd><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></dd></div>`)
+      if (c.instagramUrl) lines.push(`<div><dt>Instagram</dt><dd><a href="${esc(c.instagramUrl)}" target="_blank" rel="noopener">${esc(c.instagramHandle || c.instagramUrl)}</a></dd></div>`)
+      return lines.length ? `<dl class="reach">${lines.join('')}</dl>` : ''
     },
   }
   return tpl

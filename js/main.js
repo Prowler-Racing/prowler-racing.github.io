@@ -9,6 +9,7 @@
     menu.classList.toggle('is-open', open);
     burger.setAttribute('aria-expanded', open);
     burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.classList.toggle('menu-open', open);
     document.body.style.overflow = open ? 'hidden' : '';
   };
   burger.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
@@ -17,13 +18,15 @@
   const onScroll = () => nav.classList.toggle('is-scrolled', scrollY > 30);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  // gentle fade-in for blocks
-  const els = $$('.split__text,.split__media,.tiger__text,.event,.card,.social-row,.sponsors__grid,.section__head,.contact .wrap');
-  els.forEach(e => e.classList.add('fade'));
+  // The one reveal. Hidden only under html.js (set in <head>), so content shows without scripting.
+  const els = $$('[data-reveal]');
   if ('IntersectionObserver' in window && !reduce) {
-    const io = new IntersectionObserver(en => en.forEach(x => { if (x.isIntersecting) { x.target.classList.add('is-in'); io.unobserve(x.target); } }), { threshold: .12 });
+    const io = new IntersectionObserver(en => en.forEach(x => { if (x.isIntersecting) { x.target.classList.add('is-in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -10% 0px' });
     els.forEach(e => io.observe(e));
   } else els.forEach(e => e.classList.add('is-in'));
+
+  // Drop a slot image that fails to load so the slot's wash shows instead of a broken icon.
+  $$('[data-slot] img').forEach(i => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });
 
   // active link
   const links = $$('.nav__links a:not(.brand)');
