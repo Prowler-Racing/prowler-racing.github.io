@@ -14,7 +14,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&family=Spline+Sans+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
-<script>document.documentElement.classList.add('js');</script>
+<script>
+  // js: scripting is on. motion: reveal states may hide content until main.js plays them.
+  // If main.js has not taken over within 4s (a vendor script failed), show everything.
+  (function (h) { h.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { h.classList.add('motion'); setTimeout(function () { if (!h.classList.contains('motion-ready')) h.classList.remove('motion'); }, 4000); } })(document.documentElement);
+</script>
 <script type="application/ld+json">{{@jsonld}}</script>
 </head>
 <body>
@@ -42,6 +46,7 @@
     </nav>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
   </div>
+  <span class="nav__line" aria-hidden="true"></span>
 </header>
 
 <main id="main">
@@ -49,8 +54,8 @@
 <section class="hero field" id="home" aria-labelledby="hero-title">
   <div class="container">
     <div class="hero__top">
-      <h1 class="hero__title" id="hero-title" data-reveal style="--i:0">{{hero.titleLine1}} {{hero.titleLine2}}</h1>
-      <div class="hero__side" data-reveal style="--i:1">
+      <h1 class="hero__title" id="hero-title" data-m="head">{{hero.titleLine1}} {{hero.titleLine2}}</h1>
+      <div class="hero__side">
         <p class="lede">{{hero.tagline}}</p>
         <div class="actions">
           <a class="btn btn--ink" href="#team">{{hero.primaryCta}}</a>
@@ -58,15 +63,15 @@
         </div>
       </div>
     </div>
-    <figure class="render" data-slot="hero" data-reveal style="--i:2">{{@hero.image}}</figure>
+    <figure class="render" data-slot="hero" data-m="media">{{@hero.image}}</figure>
   </div>
 </section>
 
 <section class="stem" id="stem" aria-labelledby="stem-title">
   <div class="container">
-    <div class="stem__head" data-reveal>
-      <h2 id="stem-title">{{stem.heading}}</h2>
-      <div class="stem__body">
+    <div class="stem__head">
+      <h2 id="stem-title" data-m="head">{{stem.heading}}</h2>
+      <div class="stem__body" data-type>
       {{@stem.body}}
       </div>
     </div>
@@ -78,9 +83,9 @@
 
 <section class="story" id="story" aria-labelledby="story-title">
   <div class="container story__split">
-    <figure class="mark-frame" data-reveal>{{@story.image}}</figure>
-    <div class="story__text" data-reveal style="--i:1">
-      <h2 id="story-title">{{story.heading}}</h2>
+    <figure class="mark-frame">{{@story.image}}</figure>
+    <div class="story__text" data-type>
+      <h2 id="story-title" data-m="head">{{story.heading}}</h2>
       {{@story.body}}
     </div>
   </div>
@@ -88,9 +93,9 @@
 
 <section class="tiger" id="tiger" aria-labelledby="tiger-title">
   <div class="container">
-    <div class="tiger__head" data-reveal>
-      <h2 id="tiger-title">{{tiger.heading}}</h2>
-      <div class="tiger__body">
+    <div class="tiger__head">
+      <h2 id="tiger-title" data-m="head">{{tiger.heading}}</h2>
+      <div class="tiger__body" data-type>
       {{@tiger.body}}
       </div>
     </div>
@@ -103,7 +108,7 @@
 
 <section class="outreach" id="outreach" aria-labelledby="outreach-title">
   <div class="container">
-    <h2 id="outreach-title" data-reveal>{{outreach.heading}}</h2>
+    <h2 id="outreach-title" data-m="head">{{outreach.heading}}</h2>
     <ol class="sheet" reversed>
 {{@events}}
 {{@upcoming}}
@@ -113,17 +118,17 @@
 
 <section class="socials" id="socials" aria-labelledby="socials-title">
   <div class="container socials__grid">
-    <div class="socials__head" data-reveal>
-      <h2 id="socials-title">{{socials.heading}}</h2>
+    <div class="socials__head">
+      <h2 id="socials-title" data-m="head">{{socials.heading}}</h2>
       <p class="lead">{{socials.intro}}</p>
     </div>
-    <ul class="social-row" data-reveal style="--i:1">{{@socials.links}}</ul>
+    <ul class="social-row">{{@socials.links}}</ul>
   </div>
 </section>
 
 <section class="team" id="team" aria-labelledby="team-title">
   <div class="container">
-    <h2 id="team-title" data-reveal>{{team.heading}}</h2>
+    <h2 id="team-title" data-m="head">{{team.heading}}</h2>
     {{@team.photo}}
     <ul class="roster">
 {{@roster}}
@@ -133,15 +138,15 @@
 
 <section class="sponsors" id="sponsors" aria-labelledby="sponsors-title">
   <div class="container sponsors__grid">
-    <h2 id="sponsors-title" data-reveal>{{sponsors.heading}}</h2>
+    <h2 id="sponsors-title" data-m="head">{{sponsors.heading}}</h2>
 {{@sponsors}}
   </div>
 </section>
 
-<section class="contact field" id="contact" aria-labelledby="contact-title">
+<section class="contact field" id="contact" data-m="field" aria-labelledby="contact-title">
   <div class="container contact__grid">
-    <div class="contact__head" data-reveal>
-      <h2 id="contact-title">{{contact.heading}}</h2>
+    <div class="contact__head">
+      <h2 id="contact-title" data-m="head">{{contact.heading}}</h2>
       <p class="lead">{{contact.intro}}</p>
     </div>
     {{@contact.links}}
@@ -157,6 +162,9 @@
   </div>
 </footer>
 
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/vendor/CustomEase.min.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>

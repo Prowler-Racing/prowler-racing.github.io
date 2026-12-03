@@ -73,7 +73,7 @@ function render(tpl, data) {
     'stem.parts': () => {
       const parts = get('stem.parts') || []
       if (!parts.length) throw new Error('Missing content for "stem.parts" in Site Content')
-      return parts.map((x, n) => `      <li class="part" data-reveal style="--i:${n}">
+      return parts.map((x, n) => `      <li class="part" data-m="card">
         <span class="part__num">${String(n + 1).padStart(2, '0')}</span>
         <h3>${esc(x.title)}</h3>
         <p>${inline(x.text)}</p>
@@ -85,7 +85,7 @@ function render(tpl, data) {
     'tiger.image': () => img(get('tiger.image'), {w: 1400, sizes: '(min-width: 90rem) 1312px, 100vw'}),
     'tiger.credit': () => (get('tiger.credit') ? `<figcaption class="caption">${esc(get('tiger.credit'))}</figcaption>` : ''),
     events: () =>
-      data.events.map((e) => `      <li class="frame">
+      data.events.map((e) => `      <li class="frame" data-m="card">
         <figure class="frame__pic" data-slot="event">${img(e.photo, {w: 800, fallbackAlt: e.title})}${e.date ? `<time class="imprint" datetime="${esc(e.date)}" data-keep>${esc(e.date)}</time>` : ''}</figure>
         <h3>${esc(e.title)}</h3>
         ${e.date ? `<time class="frame__date" datetime="${esc(e.date)}">${fmtDate(e.date)}</time>` : '<time class="frame__date">Date to be added</time>'}
@@ -94,7 +94,7 @@ function render(tpl, data) {
     upcoming: () => {
       const o = get('outreach')
       if (!o?.showUpcoming) return ''
-      return `      <li class="frame frame--next">
+      return `      <li class="frame frame--next" data-m="card">
         <figure class="frame__pic frame__pic--next">${img(o.upcomingImage, {w: 800})}</figure>
         <h3>${esc(o.upcomingTitle)}</h3>
         <time class="frame__date">${esc(o.upcomingDate)}</time>
@@ -109,7 +109,7 @@ function render(tpl, data) {
       return p?.url && get('hero.image')?.url ? `<figure class="photo team__photo" data-slot="team">${img(p, {w: 1800})}</figure>` : ''
     },
     roster: () =>
-      data.team.map((p) => `      <li class="member">
+      data.team.map((p) => `      <li class="member" data-m="card">
         <figure class="photo member__portrait" data-slot="portrait">${img(p.portrait, {w: 700, fallbackAlt: p.name})}</figure>
         <h3>${esc(p.name)}</h3>
         <p class="member__role">${esc(p.role)}</p>
