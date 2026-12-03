@@ -66,6 +66,8 @@
       // so a jump past a trigger can never leave an element hidden.
       const pending = $$('[data-m]');
       let queue = [], timer = 0, frame = 0;
+      // While the opening line plays, nothing reveals; it starts them itself when the black parts.
+      let started = !root.classList.contains('intro-on');
       const flush = () => {
         timer = 0;
         const tl = gsap.timeline();
@@ -79,6 +81,7 @@
       };
       const check = () => {
         frame = 0;
+        if (!started) return;
         const line = innerHeight * 0.88;
         for (let i = pending.length - 1; i >= 0; i--) {
           if (pending[i].getBoundingClientRect().top < line) queue.push(...pending.splice(i, 1));
@@ -89,7 +92,23 @@
       addEventListener('scroll', soon, { passive: true });
       addEventListener('resize', soon);
       addEventListener('load', soon);
-      check();
+
+      // The opening line. Drawn left to right across the black (like the livery's stripe), then the black
+      // parts up and down from it onto the orange hero below. The hero's name and car start as it opens.
+      // Seen once per session; html.intro-on was decided in <head> before the first paint.
+      if (root.classList.contains('intro-on')) {
+        const intro = $('.intro');
+        const seam = Math.min(hero.getBoundingClientRect().bottom, innerHeight) / 2;
+        intro.style.setProperty('--seam', seam + 'px');
+        const inOut = CustomEase.create('inOut', css.getPropertyValue('--ease-in-out').match(/[\d.]+/g).join(','));
+        gsap.timeline({ onComplete: () => { root.classList.remove('intro-on'); try { sessionStorage.setItem('pr-intro', '1'); } catch (e) {} } })
+          .to('.intro__line', { scaleX: 1, duration: dur * 0.6, ease: inOut })
+          .to('.intro__panel--top', { yPercent: -100, duration: dur * 0.8, ease }, '+=0.05')
+          .to('.intro__panel--bottom', { yPercent: 100, duration: dur * 0.8, ease }, '<')
+          // the line becomes the orange: it fades as the field opens out of it
+          .to('.intro__line', { opacity: 0, duration: dur * 0.3, ease }, '<')
+          .call(() => { started = true; check(); }, null, '<+=0.25');
+      } else check();
 
       // The reading sections type themselves as you scroll, letter by letter, with the orange line's colour
       // at the typing edge. Tied to the scroll both ways (scroll back and it un-types; jump past and it is
