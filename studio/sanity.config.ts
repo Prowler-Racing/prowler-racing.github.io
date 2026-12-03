@@ -20,6 +20,7 @@ export default defineConfig({
             S.divider(),
             S.documentTypeListItem('teamMember').title('Team Members'),
             S.documentTypeListItem('outreachEvent').title('Outreach Events'),
+            S.documentTypeListItem('sponsor').title('Sponsors'),
           ]),
     }),
     visionTool(),

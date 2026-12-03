@@ -62,6 +62,20 @@
   </div>
 </section>
 
+<section class="stem" id="stem" aria-labelledby="stem-title">
+  <div class="container">
+    <div class="stem__head" data-reveal>
+      <h2 id="stem-title">{{stem.heading}}</h2>
+      <div class="stem__body">
+      {{@stem.body}}
+      </div>
+    </div>
+    <ol class="parts">
+{{@stem.parts}}
+    </ol>
+  </div>
+</section>
+
 <section class="story" id="story" aria-labelledby="story-title">
   <div class="container story__split">
     <figure class="mark-frame" data-reveal>{{@story.image}}</figure>
