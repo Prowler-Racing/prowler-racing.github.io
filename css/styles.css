@@ -81,6 +81,19 @@ strong { font-weight: 600; color: inherit; }
 .mark-frame { margin: 0; display: grid; place-items: center; aspect-ratio: 1 / 1; border-radius: var(--radius-card); background: var(--color-logo-ground); }
 .mark-frame > img { width: 76%; height: auto; }
 
+/* ---------- stem: what the competition is, then its parts numbered ---------- */
+.stem { padding-top: var(--section-gap); }
+.stem__head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: start; }
+.stem__head h2 { font-size: var(--text-section); }
+.stem__body { display: grid; gap: var(--space-md); }
+.stem__body p { max-width: 62ch; font-size: var(--text-lead); color: var(--color-ink-2); }
+.stem__body strong { color: var(--color-ink); }
+.parts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); margin: var(--space-2xl) 0 0; padding: 0; list-style: none; }
+.part { display: grid; align-content: start; gap: var(--space-xs); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
+.part__num { font: var(--display-weight) var(--text-md)/1 var(--font-display); color: var(--color-accent); }
+.part h3 { margin-top: var(--space-sm); font-size: var(--text-title); }
+.part p { color: var(--color-ink-2); }
+
 /* ---------- tiger: words, then the photograph wide ---------- */
 .tiger { padding-top: var(--section-gap-l); }
 .tiger__head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: start; margin-bottom: var(--space-2xl); }
@@ -161,9 +174,24 @@ strong { font-weight: 600; color: inherit; }
 .footer__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md) var(--space-lg); }
 .footer__legal { font-size: var(--text-sm); color: var(--color-muted); }
 
-/* ---------- the one reveal ---------- */
-.js [data-reveal] { opacity: 0; transform: translateY(8px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
+/* ---------- motion: triggered once by scroll, then plays through ---------- */
+.js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity var(--dur-reveal) var(--ease-spring), transform var(--dur-reveal) var(--ease-spring); transition-delay: calc(var(--i, 0) * var(--stagger-block)); }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
+/* headings split into words by main.js: each word comes into focus in turn */
+.js .w { display: inline-block; opacity: 0; filter: blur(10px); transform: translateY(10px); transition: opacity var(--dur-word) var(--ease-spring), filter var(--dur-word) var(--ease-spring), transform var(--dur-word) var(--ease-spring); transition-delay: calc(var(--i, 0) * var(--stagger-block) + var(--w, 0) * var(--stagger-word)); }
+.js .is-in .w { opacity: 1; filter: none; transform: none; }
+
+/* ---------- motion: tied to the scrollbar (big photographs) ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* the hero render settles from a slight zoom over the first screen of scroll */
+    .render > img { animation: settle linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+    /* wide photographs drift against the page while they cross the viewport */
+    .tiger__photo > img, .team__photo > img { animation: drift linear both; animation-timeline: view(); animation-range: cover; }
+  }
+}
+@keyframes settle { from { transform: scale(1.12); } to { transform: scale(1); } }
+@keyframes drift { from { transform: translateY(-6%) scale(1.14); } to { transform: translateY(6%) scale(1.14); } }
 
 /* ---------- small screens ---------- */
 @media (max-width: 60rem) {
@@ -177,19 +205,19 @@ strong { font-weight: 600; color: inherit; }
   .js .nav__cta { padding-top: var(--space-lg); }
   .js .nav__cta .btn { width: 100%; }
 
-  .hero__top, .story__split, .tiger__head, .socials__grid, .sponsors__grid, .contact__head { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .hero__top, .stem__head, .story__split, .tiger__head, .socials__grid, .sponsors__grid, .contact__head { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .render { aspect-ratio: 16 / 9; margin-top: var(--space-xl); }
   .mark-frame { max-width: 420px; }
   .tiger__photo, .team__photo { aspect-ratio: 3 / 2; min-height: 0; }
-  .sheet, .roster, .sponsor-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sheet, .roster, .sponsor-list, .parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .social-row a { min-height: 88px; }
   .reach > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
 }
 @media (max-width: 40rem) {
-  .sheet, .roster { grid-template-columns: minmax(0, 1fr); }
+  .sheet, .roster, .parts { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .js [data-reveal], .js .w { opacity: 1; filter: none; transform: none; transition: none; }
   .btn, .burger span, .nav, .nav__links, .social-row a { transition: none; }
 }

@@ -42,6 +42,18 @@ export const siteSettings = defineType({
       str('primaryCta', 'Primary button label'),
       str('secondaryCta', 'Secondary button label'),
     ]),
+    group('stem', 'What is STEM Racing', [
+      str('heading'),
+      defineField({...body, validation: (r) => r.required()}),
+      defineField({
+        name: 'parts',
+        title: 'Parts of the competition',
+        description: 'Shown as a numbered row under the text. Four reads best.',
+        type: 'array',
+        validation: (r) => r.required().min(1),
+        of: [defineArrayMember({type: 'object', fields: [str('title'), defineField({name: 'text', type: 'text', rows: 3, validation: (r) => r.required()})], preview: {select: {title: 'title', subtitle: 'text'}}})],
+      }),
+    ]),
     group('story', 'Our Story', [str('kicker'), str('heading'), body, image('image')]),
     group('tiger', 'Bengal Tiger', [str('kicker'), str('heading'), body, image('image'), str('credit', 'Photo credit', false)]),
     group('outreach', 'Outreach section', [

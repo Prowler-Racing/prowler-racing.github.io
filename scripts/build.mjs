@@ -19,7 +19,7 @@ async function query(groq) {
 // ---- GROQ ----
 const IMG = `{alt,"url":asset->url,"width":asset->metadata.dimensions.width,"height":asset->metadata.dimensions.height}`
 const SETTINGS = `*[_id=="siteSettings"][0]{
-  site, nav,
+  site, nav, stem,
   hero{..., image${IMG}},
   story{..., image${IMG}},
   tiger{..., image${IMG}},
@@ -66,6 +66,19 @@ function render(tpl, data) {
     jsonld: () => JSON.stringify({'@context': 'https://schema.org', '@type': 'SportsTeam', name: get('site.name'), description: get('site.metaDescription'), sport: 'STEM Racing'}),
     // Hero falls back to the team group photo until a hero image is uploaded in the Studio.
     'hero.image': () => img(get('hero.image')?.url ? get('hero.image') : get('team.groupPhoto'), {w: 2400, lazy: false, sizes: '(min-width: 90rem) 1312px, 100vw'}),
+    'stem.body': () => {
+      if (!get('stem.body')?.length) throw new Error('Missing content for "stem.body" in Site Content')
+      return paragraphs(get('stem.body'), '')
+    },
+    'stem.parts': () => {
+      const parts = get('stem.parts') || []
+      if (!parts.length) throw new Error('Missing content for "stem.parts" in Site Content')
+      return parts.map((x, n) => `      <li class="part" data-reveal style="--i:${n}">
+        <span class="part__num">${String(n + 1).padStart(2, '0')}</span>
+        <h3>${esc(x.title)}</h3>
+        <p>${inline(x.text)}</p>
+      </li>`).join('\n')
+    },
     'story.body': () => paragraphs(get('story.body'), ''),
     'story.image': () => img(get('story.image'), {w: 800}),
     'tiger.body': () => paragraphs(get('tiger.body'), ''),
