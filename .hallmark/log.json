@@ -1,0 +1,64 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "custom",
+  "theme": "custom",
+  "axes": "dark/mono/warm",
+  "hero": "head on 8 columns, render full width on the orange field",
+  "nav": "edge-aligned on the field, black on scroll",
+  "footer": "one row",
+  "imagery": "user (Sanity)",
+  "photos": [],
+  "entry": "fade-up",
+  "fingerprint": "Bottom-aligned|Asymmetric spans|Bleed-colour block|Solid|Tightly cropped to the grid|Fade-up stagger",
+  "sections": [
+   "Field hero",
+   "Split",
+   "Showcase",
+   "Contact sheet",
+   "Band",
+   "Grid",
+   "Rows",
+   "Field close"
+  ],
+  "signature": "livery render on the orange field; dated imprints on outreach photos",
+  "waived": [
+   "77"
+  ],
+  "prompt": "student STEM racing team site, after whenshot",
+  "date": "2026-12-02"
+ },
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "Marquee Hero",
+  "theme": "kiln",
+  "axes": "dark/high-contrast-serif/warm",
+  "hero": "Ledge",
+  "nav": "edge-aligned",
+  "footer": "mast",
+  "imagery": "photographs (user)",
+  "photos": [],
+  "entry": "fade-up",
+  "fingerprint": "Hanging|Asymmetric spans|Hairline|Solid|Tightly cropped to the grid|Fade-up stagger",
+  "sections": [
+   "Ledge hero",
+   "Split",
+   "Showcase",
+   "Rows",
+   "Band",
+   "Grid",
+   "Rows",
+   "Rows"
+  ],
+  "signature": "the team photo as the ledge the name rests on",
+  "waived": [
+   "77"
+  ],
+  "prompt": "student STEM racing team site",
+  "date": "2026-12-02"
+ }
+]
