@@ -110,18 +110,11 @@
           .call(() => { started = true; check(); }, null, '<+=0.25');
       } else check();
 
-      // The reading sections type themselves as you scroll, letter by letter, with the orange line's colour
-      // at the typing edge. Tied to the scroll both ways (scroll back and it un-types; jump past and it is
-      // all there). Each paragraph keeps its text for screen readers in a hidden copy; the letters are
-      // aria-hidden. Words are kept whole (.typed, nowrap) so the letters wrap like the original text.
-      // A paragraph with a link is left as it is, so the link stays a real, visible, focusable link.
-      // One cursor per section: its paragraphs type one after another over a single stretch of scroll,
-      // each taking its share by length.
-      $$('[data-type]').forEach(block => {
-      const paras = $$('p', block).filter(para => !para.querySelector('a'));
-      if (!paras.length) return;
-      const tl = gsap.timeline({ scrollTrigger: { trigger: paras[0], endTrigger: paras[paras.length - 1], start: 'top 85%', end: 'bottom 55%', scrub: 0.4 } });
-      paras.forEach(para => {
+      // The reading sections light up word by word as you scroll (after teamvelox.net): every word waits
+      // dim, and each paragraph brightens across a short stretch of scroll that ends near the middle of the
+      // screen. Tied to the scroll both ways. Each paragraph keeps its text for screen readers in a hidden
+      // copy; the words are aria-hidden. A paragraph with a link is left as it is, so the link stays real.
+      $$('[data-type] p').filter(para => !para.querySelector('a')).forEach(para => {
         const copy = document.createElement('span');
         copy.className = 'visually-hidden';
         copy.innerHTML = para.innerHTML;
@@ -135,19 +128,13 @@
             if (!part) return;
             if (/^\s+$/.test(part)) return to.append(' ');
             const word = document.createElement('span');
-            word.className = 'typed';
-            for (const letter of part) {
-              const ch = document.createElement('span');
-              ch.className = 'ch'; ch.style.setProperty('--c', n++); ch.textContent = letter;
-              word.append(ch);
-            }
+            word.className = 'ch'; word.style.setProperty('--c', n++); word.textContent = part;
             to.append(word);
           });
         });
         split(para, shown);
         para.replaceChildren(copy, shown);
-        tl.fromTo(para, { '--lit': 0 }, { '--lit': n + 12, ease: 'none', duration: n + 12 });
-      });
+        gsap.fromTo(para, { '--lit': 0 }, { '--lit': n, ease: 'none', scrollTrigger: { trigger: para, start: 'top 80%', end: 'bottom 50%', scrub: 0.3 } });
       });
 
       // The car is the one thing that moves the other way: it drives toward its nose (left) as you scroll

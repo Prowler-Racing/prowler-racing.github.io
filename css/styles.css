@@ -197,11 +197,9 @@ strong { font-weight: 600; color: inherit; }
 .intro__line { position: absolute; left: 0; right: 0; top: var(--seam, 50%); height: 2px; margin-top: -1px; background: var(--color-field); transform: scaleX(0); transform-origin: 0 50%; }
 /* cards (the four parts, outreach events, team members) only fade, one after another along the row */
 .motion [data-m~="card"] { opacity: 0; }
-/* the reading sections type themselves as you scroll: main.js splits each paragraph into letters (--c is the
- * letter's index) and moves --lit along with the scroll. Letters behind the edge are lit, the last few are
- * the orange of the line (the cursor), the rest wait unlit. --a: 0 unlit, rising through orange, 1 lit. */
-.ch { --a: clamp(0, (var(--lit, 0) - var(--c)) / 12, 1); color: color-mix(in oklab, color-mix(in oklab, var(--type-ink, var(--color-ink-2)) calc(var(--a) * 100%), var(--color-field)) calc(min(1, var(--a) * 5) * 100%), var(--color-unlit)); }
-.typed { white-space: nowrap; }
+/* the reading sections light up word by word as you scroll: main.js splits each paragraph into words (--c is
+ * the word's index) and moves --lit along with the scroll. --a: 0 while the word waits dim, 1 once lit. */
+.ch { --a: clamp(0, (var(--lit, 0) - var(--c)) * 2, 1); color: color-mix(in oklab, var(--type-ink, var(--color-ink-2)) calc(var(--a) * 100%), var(--color-unlit)); }
 [data-type] strong { --type-ink: var(--color-ink); }
 
 /* ---------- small screens ---------- */

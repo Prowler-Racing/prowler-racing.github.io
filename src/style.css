@@ -1,0 +1,6 @@
+html, body { margin: 0; background: #000; color: #f4efe8; font-family: system-ui, sans-serif; }
+#intro { height: 900vh; }
+.stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #0b0b0b; }
+.stage canvas { display: block; }
+.hint { position: absolute; left: 50%; bottom: 1.5rem; transform: translateX(-50%); margin: 0; opacity: .6; }
+main { min-height: 100vh; padding: 20vh 8vw; background: #000; }
