@@ -1,5 +1,6 @@
-_site/
+node_modules
+dist
+*.tsbuildinfo
 .DS_Store
-studio/node_modules/
-studio/dist/
-studio/.sanity/
+.hallmark/shots
+src/data/sanity.json

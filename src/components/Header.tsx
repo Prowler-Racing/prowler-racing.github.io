@@ -1,0 +1,41 @@
+import { useEffect, useState } from 'react'
+import { NAV } from '../content'
+
+export default function Header() {
+  const [dark, setDark] = useState(true)
+  const [hidden, setHidden] = useState(false)
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    let last = scrollY
+    const onScroll = () => {
+      const y = scrollY
+      setDark(y < innerHeight - 96)
+      setHidden(y > last && y > 160)
+      last = y
+    }
+    onScroll()
+    addEventListener('scroll', onScroll, { passive: true })
+    return () => removeEventListener('scroll', onScroll)
+  }, [])
+
+  return (
+    <header className={`header ${dark ? 'header--dark' : ''} ${hidden && !open ? 'header--hidden' : ''}`}>
+      <div className="header__bar">
+        <div className="header__inner">
+          <a className="brand" href="#top" aria-label="Prowler Racing home">Prowler Racing</a>
+          <nav aria-label="Primary">
+            <ul id="primary-nav" className={`nav-list ${open ? 'open' : ''}`} onClick={() => setOpen(false)}>
+              {NAV.map(n => <li key={n.href}><a className="nav-link" href={n.href}>{n.label}</a></li>)}
+            </ul>
+          </nav>
+          <button className="hamburger" type="button" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="primary-nav" onClick={() => setOpen(o => !o)}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              {open ? <path d="M5 5l14 14M19 5L5 19" /> : <><path d="M2 8h20" /><path d="M2 16h20" /></>}
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+  )
+}
