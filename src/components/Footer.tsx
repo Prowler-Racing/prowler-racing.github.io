@@ -1,4 +1,5 @@
-import { NAV, SOCIAL, ADDRESS, TEAM } from '../content'
+import { NAV } from '../content'
+import { cms } from '../lib/sanity'
 
 export default function Footer() {
   return (
@@ -14,17 +15,19 @@ export default function Footer() {
           <div>
             <h2 className="footer__heading">Follow</h2>
             <ul className="footer__list">
-              {SOCIAL.map(s => <li key={s.label}><a className="footer__link" href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}
+              {cms.settings.socials.links.map(s => <li key={s.label}><a className="footer__link" href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}
             </ul>
           </div>
           <div>
-            <h2 className="footer__heading">Find us</h2>
-            <address>{ADDRESS.map(l => <span key={l} style={{ display: 'block' }}>{l}</span>)}</address>
+            <h2 className="footer__heading">Contact</h2>
+            <ul className="footer__list">
+              <li><a className="footer__link" href={`mailto:${cms.settings.contact.email}`}>{cms.settings.contact.email}</a></li>
+            </ul>
           </div>
         </div>
         <div className="footer__bar">
-          <span className="brand">{TEAM}</span>
-          <p className="footer__copy">© {new Date().getFullYear()} {TEAM}</p>
+          <span className="brand">Prowler Racing</span>
+          <p className="footer__copy">© {new Date().getFullYear()} {cms.settings.footer.text}</p>
         </div>
       </div>
     </footer>

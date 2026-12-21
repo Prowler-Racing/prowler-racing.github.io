@@ -86,7 +86,7 @@ function Lights() {
   )
 }
 
-type Still = 'top' | 'front' | 'side'
+type Still = 'top' | 'front' | 'rear' | 'side'
 
 function StillScene({ view }: { view: Still }) {
   const car = useCar()
@@ -103,7 +103,7 @@ function StillScene({ view }: { view: Still }) {
     const d = Math.max(h / 2 / (t * aspect), v / 2 / t) * 1.1 + depth / 2
     if (view === 'top') { c.up.set(0, 0, -1); c.position.set(0, d, 0) }
     else if (view === 'side') { c.up.set(0, 1, 0); c.position.set(0, 0, d) }
-    else { c.up.set(0, 1, 0); c.position.set(NOSE * d, 0, 0) }
+    else { c.up.set(0, 1, 0); c.position.set((view === 'rear' ? -NOSE : NOSE) * d, 0, 0) }
     c.lookAt(0, 0, 0)
   })
   return (
