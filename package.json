@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "predev": "node scripts/fetch-sanity.mjs",
+    "prebuild": "node scripts/fetch-sanity.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
