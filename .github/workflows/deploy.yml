@@ -3,6 +3,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  repository_dispatch:
+    types: [sanity-publish]
+  schedule:
+    - cron: '*/15 * * * *'   # picks up Sanity publishes without a webhook
 permissions:
   contents: read
   pages: write
