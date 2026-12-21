@@ -193,7 +193,7 @@ export function useMotion() {
 
       // Fade-and-lift for blocks. Text softens in; photos keep a clean fade so they stay sharp.
       gsap.utils.toArray<HTMLElement>("[data-fade]").forEach((el) => {
-        const media = el.matches("figure") || !!el.querySelector("img");
+        const media = el.tagName === "FIGURE" || !!el.querySelector("img");
         gsap.from(el, {
           y: 28,
           opacity: 0,
