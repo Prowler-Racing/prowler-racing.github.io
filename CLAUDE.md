@@ -13,6 +13,12 @@ Marketing site for Prowler Racing, a student STEM racing team. All page content 
 - Deploy: push to `main`. `.github/workflows/pages.yml` runs `scripts/build.mjs` and publishes `_site/` to GitHub Pages. New top-level static folders must be added to the copy list in `build.mjs`.
 - Target URL is `https://prowler-racing.github.io/`, which requires the repo to be named `prowler-racing.github.io` in the `prowler-racing` org. Keep all asset and link paths relative so it also works under a sub-path.
 
+## The car (keep the model private)
+
+- **Never commit, publish or serve the car's 3D model** (`car.glb` or any CAD export). The site shows only renders of it, in `public/car/`: `hero.mp4` and `bleed.mp4` (one full turn each) with posters, and `top`/`front`/`side`/`rear` stills. `.gitignore` blocks model files.
+- `src/lib/car.tsx` plays the videos on a canvas and turns drags into seeks. Each video frame holds colour on top and transparency as grey underneath, because no transparent video format works in every browser.
+- To re-render after the car or the brand colours change: `node scripts/render-car.mjs /path/outside/repo/car.glb` (scene, lights and livery are in `tools/render-car/main.tsx`; needs ffmpeg and Playwright; slow, around 20 minutes without a GPU). `three` and `@react-three/*` are dev dependencies for this only.
+
 ## Architecture
 
 - **Single page, nine sections** in `src/template.html`, in order: hero (`#home`), stem (`#stem`, what STEM Racing is), story (`#story`), tiger (`#tiger`), outreach (`#outreach`), socials (`#socials`), team (`#team`), sponsors (`#sponsors`), contact (`#contact`). The nav links map to these ids. `js/main.js` has a `map` object that makes the nav highlight "Our Story" while the stem or tiger section is in view; update it if section ids change.

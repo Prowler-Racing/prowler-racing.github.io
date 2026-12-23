@@ -1,22 +1,10 @@
-import { Fragment, useRef } from "react";
-import { Canvas } from "@react-three/fiber";
-import { View, useProgress } from "@react-three/drei";
+import { Fragment } from "react";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import { CarOrbit, CarStill } from "./lib/car";
 import { CAR_NAME, HERO, HONORS, STEP_VIEWS, STORY_KEYS, TEAM_KEYS, TIGER_BODY, withBold } from "./content";
 import { cms, focal, imgUrl, longDate, paragraphs, sponsorTiers, withTagline, type SImage } from "./lib/sanity";
 import { useMotion } from "./lib/motion";
-
-function Loader() {
-  const { active, progress } = useProgress();
-  if (!active) return null;
-  return (
-    <p className="loader" role="status">
-      Loading the car, {Math.round(progress)}%
-    </p>
-  );
-}
 
 /** A Sanity image with a responsive srcset and the focal point set in the Studio. */
 function Photo({ image, sizes, eager = false, className }: { image: SImage; sizes: string; eager?: boolean; className?: string }) {
@@ -149,37 +137,8 @@ function Outreach() {
   );
 }
 
-/** Pointer-drag yaw for a viewer. */
-function useDrag() {
-  const yaw = useRef(0);
-  const start = useRef<{ x: number; yaw: number } | null>(null);
-  return {
-    yaw,
-    bind: {
-      onPointerDown: (e: React.PointerEvent) => {
-        start.current = { x: e.clientX, yaw: yaw.current };
-        (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-      },
-      onPointerMove: (e: React.PointerEvent) => {
-        if (start.current)
-          yaw.current = start.current.yaw - (e.clientX - start.current.x) * 0.4;
-      },
-      onPointerUp: () => {
-        start.current = null;
-      },
-      onPointerCancel: () => {
-        start.current = null;
-      },
-    },
-  };
-}
-
 export default function App() {
   useMotion();
-  const heroSpin = useRef(0);
-  const bleedSpin = useRef(0);
-  const hero = useDrag();
-  const bleed = useDrag();
 
   const { stem, story, tiger } = cms.settings;
   const storyText = withTagline(story.body);
@@ -194,21 +153,8 @@ export default function App() {
 
       <main id="main-content">
         <section className="hero" id="top" aria-labelledby="hero-h">
-          <div className="hero__view" {...hero.bind}>
-            <CarOrbit
-              spin={heroSpin}
-              drag={hero.yaw}
-              lift={0.38}
-              elevation={12}
-              speed={4}
-              className="view"
-              label="The car, slowly turning"
-            />
-          </div>
+          <CarOrbit orbit="hero" className="hero__view" label="The car, slowly turning" />
           <div className="hero__content">
-            {/* <button type="button" className="badge" onClick={() => { heroSpin.current += 360 }}>
-              <span className="badge__dot" aria-hidden="true" />Spin the car
-            </button> */}
             <div className="hero__text">
               <h1 className="hero__heading" id="hero-h" data-reveal="lines" data-delay="0.35">
                 {HERO.heading}
@@ -288,19 +234,7 @@ export default function App() {
           style={{ margin: 0 }}
           aria-label="Interactive 3D view of the car"
         >
-          <div className="bleed__view" {...bleed.bind}>
-            <CarOrbit
-              spin={bleedSpin}
-              drag={bleed.yaw}
-              elevation={8}
-              speed={-6}
-              className="view"
-              label="The car, turning. Drag to rotate."
-            />
-          </div>
-          {/* <button type="button" className="badge" onClick={() => { bleedSpin.current -= 360 }}>
-            <span className="badge__dot" aria-hidden="true" />Spin the car
-          </button> */}
+          <CarOrbit orbit="bleed" className="bleed__view" label="The car, turning. Drag to rotate." />
         </figure>
 
         <Outreach />
@@ -309,16 +243,6 @@ export default function App() {
       </main>
 
       <Footer />
-      <Loader />
-
-      <Canvas
-        className="gl"
-        gl={{ alpha: true, antialias: true }}
-        dpr={[1, 1.5]}
-        aria-hidden="true"
-      >
-        <View.Port />
-      </Canvas>
     </>
   );
 }
