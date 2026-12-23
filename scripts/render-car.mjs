@@ -99,7 +99,7 @@ for (const o of orbits) {
   const f = ffmpeg([
     ...raw(o.crop[2], o.crop[3]), '-r', String(FPS), '-i', '-',
     '-filter_complex', '[0]vflip,split[c][m];[c]format=rgb24[c];[m]alphaextract,format=rgb24[a];[c][a]vstack,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
-    '-c:v', 'libx264', '-preset', 'slow', '-crf', '21', '-g', '10', // short GOP: dragging seeks to any frame
+    '-c:v', 'libx264', '-preset', 'slow', '-crf', '26', '-g', '20', // short GOP: dragging seeks to any frame
     '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
     '-movflags', '+faststart', '-an', resolve(out, `${o.name}.mp4`),
   ])
