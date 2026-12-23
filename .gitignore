@@ -4,3 +4,11 @@ dist
 .DS_Store
 .hallmark/shots
 src/data/sanity.json
+# The car's 3D model is private: this repo is public. Only the renders in public/car/ are committed.
+*.glb
+*.gltf
+*.stl
+*.step
+*.stp
+*.obj
+*.3mf
