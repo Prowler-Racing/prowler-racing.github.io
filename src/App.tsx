@@ -159,8 +159,6 @@ export default function App() {
               <h1 className="hero__heading" id="hero-h" data-reveal="lines" data-delay="0.35">
                 {HERO.heading}
               </h1>
-              <p className="hero__lede" data-fade>{HERO.lede}</p>
-              <a className="action" href="#team" data-fade>{HERO.action}</a>
             </div>
           </div>
         </section>

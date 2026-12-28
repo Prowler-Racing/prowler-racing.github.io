@@ -11,8 +11,6 @@ export const NAV = [
 
 export const HERO = {
   heading: "Racing for the Bengal tiger",
-  lede: "New Jersey state champions, engineering speed and building opportunity.",
-  action: "Meet the team",
 };
 
 export const HONORS = {
@@ -49,8 +47,6 @@ export function withBold(text: string, phrases: string[] = []) {
 
 // Camera view of the car shown beside each story row.
 export const STEP_VIEWS = [
-  { view: "front" as const, label: "Front view of the car" },
-  { view: "side" as const, label: "Side view of the car" },
-  { view: "rear" as const, label: "Rear view of the car" },
-  { view: "top" as const, label: "Top-down view of the car" },
+  { view: "iso-front" as const, label: "Isometric view of the car from the front" },
+  { view: "iso-rear" as const, label: "Isometric view of the car from the rear" },
 ];

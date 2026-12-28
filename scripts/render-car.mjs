@@ -29,9 +29,8 @@ const ORBITS = [
 ]
 const STILLS = [
   { view: 'top', width: 2400, height: 1350 },
-  { view: 'front', width: 1200, height: 900 },
-  { view: 'side', width: 1200, height: 900 },
-  { view: 'rear', width: 1200, height: 900 },
+  { view: 'iso-front', width: 1200, height: 900 },
+  { view: 'iso-rear', width: 1200, height: 900 },
 ]
 
 const frames = new Map() // page id -> latest frame

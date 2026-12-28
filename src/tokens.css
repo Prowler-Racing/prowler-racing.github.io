@@ -11,9 +11,9 @@
   --color-paper: oklch(97.5% 0.004 240); --color-paper-2: oklch(94% 0.006 240); --color-paper-3: oklch(90% 0.008 240);
   --color-ink: oklch(17% 0.012 250); --color-ink-2: oklch(40% 0.02 250); --color-muted: oklch(62% 0.012 250);
   --color-rule: oklch(88% 0.008 240);
-  --color-accent: oklch(60% 0.215 35); --color-accent-ink: oklch(14% 0.02 35); --color-focus: oklch(55% 0.22 35);
+  --color-accent: oklch(74% 0.182 55); --color-accent-ink: oklch(14% 0.02 55); --color-focus: oklch(55% 0.15 55);
   --color-dark: oklch(16% 0.012 250); --color-dark-ink: oklch(96% 0.006 240); --color-dark-ink-2: oklch(96% 0.006 240 / 0.68); --color-dark-rule: oklch(30% 0.014 250);
-  --color-asphalt: oklch(20% 0.014 250); --color-ember: oklch(34% 0.05 35);
+  --color-asphalt: oklch(20% 0.014 250); --color-ember: oklch(34% 0.05 55);
   --font-display: "Host Grotesk Variable", ui-sans-serif, system-ui, sans-serif; --font-body: "Host Grotesk Variable", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
   --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
   --tracking-display: -0.03em;

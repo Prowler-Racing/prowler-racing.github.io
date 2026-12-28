@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 // The car is pre-rendered so its geometry never reaches the browser: see scripts/render-car.mjs.
 const asset = (file: string) => `${import.meta.env.BASE_URL}car/${file}`
 
-type Still = 'top' | 'front' | 'rear' | 'side'
+type Still = 'top' | 'iso-front' | 'iso-rear'
 
 export function CarStill({ view, label, className }: { view: Still; label: string; className?: string }) {
   return (
