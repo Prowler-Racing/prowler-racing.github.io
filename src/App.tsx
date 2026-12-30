@@ -41,22 +41,21 @@ function Sponsors() {
     <section className="sponsors" id="sponsors" aria-labelledby="sponsors-h">
       <div className="wrap">
         <h2 className="h-section" id="sponsors-h" data-reveal="lines">{sponsors.heading}</h2>
-        <div className="tiers">
-          {sponsorTiers().map(({ tier, items }) => (
-            <div className="tier" key={tier}>
-              {tier && <h3 className="tier__name">{tier[0].toUpperCase() + tier.slice(1)}</h3>}
-              <ul className="logos">
-                {items.map((s) => (
-                  <li key={s.name}>
-                    <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.name}>
-                      <img src={imgUrl(s.logo, 400)} alt={s.logo.alt ?? s.name} width={s.logo.width} height={s.logo.height} loading="lazy" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+        <ul className="logos">
+          {sponsorTiers().flatMap(({ tier, items }) =>
+            items.map((s) => (
+              <li key={s.name} className={tier ? `logos--${tier}` : undefined}>
+                <a href={s.url} target="_blank" rel="noopener noreferrer">
+                  <span className="logos__tile">
+                    <img className={`on-${s.logo.ground ?? "light"}`} src={imgUrl(s.logo, 800)} alt="" width={s.logo.width} height={s.logo.height} loading="lazy" />
+                  </span>
+                  <span className="logos__name">{s.name}</span>
+                  {tier && <span className="logos__tier">{tier[0].toUpperCase() + tier.slice(1)}</span>}
+                </a>
+              </li>
+            )),
+          )}
+        </ul>
         <div className="ask" data-fade>
           <p>{contact.intro}</p>
           <a className="action" href={`mailto:${contact.email}`}>Email the team</a>

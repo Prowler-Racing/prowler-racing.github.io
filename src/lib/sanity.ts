@@ -23,7 +23,7 @@ export interface CMS {
   };
   team: { name: string; role: string; description: string; portrait?: SImage }[];
   events: { title: string; date?: string; description: string; photo?: SImage }[];
-  sponsors: { name: string; url: string; tier?: string; order: number; logo: SImage }[];
+  sponsors: { name: string; url: string; tier?: string; order: number; logo: SImage & { ground?: "light" | "dark" | "clear" } }[];
 }
 
 export const cms = raw as unknown as CMS;
