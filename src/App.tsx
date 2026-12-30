@@ -153,7 +153,16 @@ export default function App() {
 
       <main id="main-content">
         <section className="hero" id="top" aria-labelledby="hero-h">
-          <CarOrbit orbit="hero" className="hero__view" label="The car, slowly turning" />
+          <video
+            className="hero__video"
+            src={`${import.meta.env.BASE_URL}hero.mp4`}
+            poster={`${import.meta.env.BASE_URL}hero-poster.webp`}
+            autoPlay={!matchMedia("(prefers-reduced-motion: reduce)").matches}
+            muted
+            loop
+            playsInline
+            aria-label="The Prowler Racing car on a salt flat, in a lit tunnel and on the track"
+          />
           <div className="hero__content">
             <div className="hero__text">
               <h1 className="hero__heading" id="hero-h" data-reveal="lines" data-delay="0.35">

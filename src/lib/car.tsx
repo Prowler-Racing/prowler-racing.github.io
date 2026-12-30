@@ -17,7 +17,6 @@ export function CarStill({ view, label, className }: { view: Still; label: strin
 // in the 1680 x 1200 frame it was rendered from. Both must match scripts/render-car.mjs.
 const FRAME = { width: 1680, height: 1200 }
 const ORBITS = {
-  hero: { speed: 4, crop: [120, 120, 1440, 608] },
   bleed: { speed: -6, crop: [120, 408, 1440, 528] },
 } as const
 
@@ -146,7 +145,7 @@ export function CarOrbit({ orbit, label, className }: { orbit: keyof typeof ORBI
   return (
     <div ref={root} className={`orbit ${className ?? ''}`} role="img" aria-label={label}>
       <div className="orbit__frame">
-        <img src={asset(`${orbit}-poster.webp`)} alt="" draggable={false} style={{ ...place, visibility: live ? 'hidden' : undefined }} loading={orbit === 'hero' ? 'eager' : 'lazy'} />
+        <img src={asset(`${orbit}-poster.webp`)} alt="" draggable={false} style={{ ...place, visibility: live ? 'hidden' : undefined }} loading="lazy" />
         <canvas ref={canvas} width={width} height={height} style={{ ...place, visibility: live ? undefined : 'hidden' }} />
       </div>
     </div>

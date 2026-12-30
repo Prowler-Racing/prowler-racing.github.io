@@ -15,7 +15,8 @@ Marketing site for Prowler Racing, a student STEM racing team. All page content 
 
 ## The car (keep the model private)
 
-- **Never commit, publish or serve the car's 3D model** (`car.glb` or any CAD export). The site shows only renders of it, in `public/car/`: `hero.mp4` and `bleed.mp4` (one full turn each) with posters, and `top`, `iso-front` and `iso-rear` stills. `.gitignore` blocks model files.
+- **Never commit, publish or serve the car's 3D model** (`car.glb` or any CAD export). The site shows only renders of it, in `public/car/`: `bleed.mp4` (one full turn) with its poster, and `top`, `iso-front` and `iso-rear` stills. `.gitignore` blocks model files.
+- The hero is a separate film, `public/hero.mp4` with `public/hero-poster.webp` (its first frame), supplied by the owner and not produced by the render script.
 - `src/lib/car.tsx` plays the videos on a canvas and turns drags into seeks. Each video frame holds colour on top and transparency as grey underneath, because no transparent video format works in every browser.
 - To re-render after the car or the brand colours change: `node scripts/render-car.mjs /path/outside/repo/car.glb` (scene, lights and camera are in; colours come from the model's own materials `tools/render-car/main.tsx`; needs ffmpeg and Playwright; slow, around 20 minutes without a GPU). `three` and `@react-three/*` are dev dependencies for this only.
 

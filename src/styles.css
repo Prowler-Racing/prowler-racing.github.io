@@ -1,5 +1,5 @@
 /* Hallmark · shape: Car-as-page · genre: editorial · theme: custom · job: join · idea: "The team's own car is the whole page: it turns in the hero, drives over the name as you scroll, and shows every side of itself." · vibe: "graphite, signal orange, engineered, loud type"
- * paper: oklch(97.5% 0.004 240) · accent: oklch(74% 0.182 55) · display: Host Grotesk 700 · body: Host Grotesk · hero: the turning car on graphite warming to ember, oversized two-line headline bottom-left, nothing else · nav: wordmark left, links right, solid bar that turns dark over the hero · footer: three columns on dark, wordmark and copyright bar · imagery: the product, the user's own CAD car pre-rendered · signature: the car name in giant orange type pinned behind the car as it scrolls over it
+ * paper: oklch(97.5% 0.004 240) · accent: oklch(74% 0.182 55) · display: Host Grotesk 700 · body: Host Grotesk · hero: full-screen film of the car, oversized two-line headline bottom-left, nothing else · nav: wordmark left, links right, solid bar that turns dark over the hero · footer: three columns on dark, wordmark and copyright bar · imagery: the product, the user's own CAD car pre-rendered · signature: the car name in giant orange type pinned behind the car as it scrolls over it
  * axes: light/grotesk-heavy/warm · posture: graphite and signal · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, the team section has names and roles but no member photos yet, so it leans on type alone */
 /* Hallmark · dismissed 58 · the team section is six members, each a name, a role and one line, so it reads as a roster to scan and not as ninety-odd words of prose */
@@ -43,16 +43,18 @@ html.lenis, html.lenis body { height: auto; }
 .orbit__frame > * { position: absolute; max-width: none; user-select: none; }
 
 /* ── hero ─────────────────────────────────────────────── */
-.hero { position: relative; min-height: 100svh; background: linear-gradient(180deg, var(--color-asphalt) 0%, var(--color-asphalt) 45%, var(--color-ember) 100%); color: var(--color-dark-ink); }
-.hero__view { position: absolute; inset: 0; touch-action: pan-y; }
-.hero__content { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; grid-template-areas: ". badge" ". ." "heading ."; gap: var(--space-lg); padding: var(--space-4xl) var(--space-lg) var(--space-xl); pointer-events: none; }
+.hero { position: relative; min-height: 100svh; background: var(--color-asphalt); color: var(--color-dark-ink); }
+.hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* shades the headline (parts of the film are bright), then melts the film into the colour .slide starts from: keep the two the same */
+.hero::after { content: ""; position: absolute; inset: 30% 0 0; background: linear-gradient(180deg, transparent, color-mix(in oklab, var(--color-asphalt) 22%, transparent) 30%, color-mix(in oklab, var(--color-asphalt) 62%, transparent) 62%, color-mix(in oklab, var(--color-asphalt) 92%, transparent) 86%, var(--color-asphalt) 97%); pointer-events: none; }
+.hero__content { position: absolute; z-index: 1; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; grid-template-areas: ". badge" ". ." "heading ."; gap: var(--space-lg); padding: var(--space-4xl) var(--space-lg) var(--space-xl); pointer-events: none; }
 .hero__text { grid-area: heading; align-self: end; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-md); pointer-events: auto; }
-.hero__heading { align-self: stretch; font-size: clamp(3rem, 10vw, 10rem); line-height: 0.95; font-weight: 700; letter-spacing: -0.04em; max-width: 7em; text-wrap: balance; }
+.hero__heading { align-self: stretch; font-size: clamp(2.75rem, 8vw, 8rem); line-height: 0.95; font-weight: 700; letter-spacing: -0.04em; max-width: 7em; text-wrap: balance; }
 /* room for descenders inside the line masks of the tight leading */
 .hero__heading .split-line-mask { padding-bottom: 0.12em; margin-bottom: -0.12em; }
 
 /* ── car slide: sticky wordmark, car drives over it ───── */
-.slide { position: relative; background: linear-gradient(180deg, var(--color-ember) 0, var(--color-paper) 65%); padding-bottom: var(--space-2xl); color: var(--color-dark-ink); }
+.slide { position: relative; background: linear-gradient(180deg, var(--color-asphalt) 0, var(--color-ember) 24%, var(--color-paper) 65%); padding-bottom: var(--space-2xl); color: var(--color-dark-ink); }
 .slide__sticky { position: sticky; top: var(--header-h); z-index: var(--z-base); display: flex; justify-content: center; padding: var(--space-2xl) var(--gutter) var(--space-2xl); pointer-events: none; }
 .slide__wordmark { color: var(--color-accent); font-size: clamp(5rem, 24vw, 62rem); font-weight: 700; line-height: 0.9; letter-spacing: -0.04em; white-space: nowrap; user-select: none; }
 .slide__car { position: relative; z-index: var(--z-raised); margin-top: 50vh; aspect-ratio: 1600 / 900; width: 100%; }
@@ -176,7 +178,9 @@ html.lenis, html.lenis body { height: auto; }
 @media (max-width: 40rem) {
   :root { --header-h: 64px; }
   .hero__text { grid-area: 3 / 1 / 4 / -1; }
-  .hero__heading { font-size: 13.5vw; max-width: none; }
+  .hero__heading { font-size: 11.5vw; max-width: none; }
+  /* a 16:9 film filling a tall screen would crop off most of the car, so it sits in a band whose edges fade out */
+  .hero__video { top: 24%; height: auto; aspect-ratio: 4 / 3; mask-image: linear-gradient(180deg, transparent, black 22%, black 68%, transparent); }
   .hero__content { padding-top: var(--space-3xl); padding-bottom: var(--space-lg); }
   .footer__cols { grid-template-columns: minmax(0, 1fr); }
   .footer__bar { flex-direction: column; align-items: flex-start; }

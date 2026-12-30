@@ -24,7 +24,6 @@ const FRAME = { width: 1680, height: 1200 } // 7:5, the shape the car views are 
 // `crop` ([x, y, width, height] in pixels) trims the empty part of the frame, and has to hold the car at every angle.
 // Keep crop and speed in step with ORBITS in src/lib/car.tsx.
 const ORBITS = [
-  { name: 'hero', speed: 4, elevation: 12, lift: 0.38, crop: [120, 120, 1440, 608] },
   { name: 'bleed', speed: -6, elevation: 8, lift: 0, crop: [120, 408, 1440, 528] },
 ]
 const STILLS = [
