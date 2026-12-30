@@ -165,7 +165,7 @@ export default function App() {
           />
           <div className="hero__content">
             <div className="hero__text">
-              <h1 className="hero__heading" id="hero-h" data-reveal="lines" data-delay="0.35">
+              <h1 className="hero__heading" id="hero-h" data-reveal="rise">
                 {HERO.heading}
               </h1>
             </div>

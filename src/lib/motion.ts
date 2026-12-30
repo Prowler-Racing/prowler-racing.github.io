@@ -22,6 +22,8 @@ const prepare = (targets: gsap.TweenTarget, props: string) => {
 /**
  * Inertial scrolling (Lenis) driven by GSAP's ticker, plus text choreography keyed off data attributes:
  *   data-reveal="lines"  masked lines rise into place when scrolled into view
+ *   data-reveal="rise"   whole lines fade in with a short lift, on load; for type over the hero film,
+ *                        where a mask would visibly slice the letters
  *   data-reveal="words"  words fade up from dim as the paragraph scrolls through (scrubbed);
  *                        sibling paragraphs wait so the next starts after the one above finishes
  *   data-reveal="chars"  letters rise in a stagger
@@ -92,6 +94,30 @@ export function useMotion() {
               scrollTrigger: { trigger: el, start: "top 98%", once: true },
               onStart() {
                 prepare(this.targets(), "transform, filter");
+              },
+              onComplete() {
+                played.add(el);
+                sharpen(this.targets());
+              },
+            }),
+        });
+      });
+
+      gsap.utils.toArray<HTMLElement>('[data-reveal="rise"]').forEach((el) => {
+        SplitText.create(el, {
+          type: "lines",
+          linesClass: "split-line",
+          autoSplit: true,
+          onSplit: (self) =>
+            played.has(el) ? undefined : gsap.from(self.lines, {
+              y: "0.3em",
+              opacity: 0,
+              duration: 1.2,
+              ease: "power3.out",
+              stagger: 0.14,
+              delay: 0.3,
+              onStart() {
+                prepare(this.targets(), "transform, opacity");
               },
               onComplete() {
                 played.add(el);
