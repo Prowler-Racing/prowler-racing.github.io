@@ -22,10 +22,8 @@ html.lenis, html.lenis body { height: auto; }
 .split-line, .split-word, .split-char { backface-visibility: hidden; }
 
 /* ── loading screen (backdrop and fallback in index.html, played by lib/loader.ts) ── */
-.loader__mark { position: absolute; inset: 0; display: grid; place-content: center; gap: var(--space-md); color: var(--color-dark-ink); }
-.loader__name { font-family: var(--font-display); font-size: clamp(1.75rem, 3vw, 3rem); font-weight: 700; line-height: 1.2; letter-spacing: var(--tracking-display); white-space: pre; }
-.loader__name span { display: inline-block; white-space: pre; }
-.loader__line { visibility: visible; height: var(--space-3xs); background: var(--color-accent); transform: scaleX(0); transform-origin: left; }
+.loader__livery { fill: var(--color-accent); }
+.loader__ring { fill: none; stroke: var(--color-accent); stroke-width: 5.5; stroke-dasharray: 1; }
 
 /* ── header ───────────────────────────────────────────── */
 .header { position: fixed; inset: 0 0 auto 0; z-index: var(--z-sticky-nav); transition: transform var(--dur-long) var(--ease-out); }
@@ -39,6 +37,12 @@ html.lenis, html.lenis body { height: auto; }
 .header--clear .nav-link { color: var(--color-dark-ink); }
 .header__inner { max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); height: 100%; display: flex; align-items: center; justify-content: space-between; }
 .brand { font-family: var(--font-display); font-weight: 700; font-size: var(--text-lg); letter-spacing: var(--tracking-display); text-decoration: none; }
+.header .brand { display: flex; align-items: center; gap: var(--space-md); white-space: nowrap; }
+.brand__logo { display: block; width: auto; height: calc(var(--header-h) / 2); }
+.brand__name { display: block; width: auto; height: clamp(0.75rem, 3.2vw, 1.25rem); }
+/* black on the light bar, white where it is dark or clear over the film */
+.brand__logo--white, .brand__name--white, .header--dark :is(.brand__logo--black, .brand__name--black), .header--clear :is(.brand__logo--black, .brand__name--black) { display: none; }
+.header--dark :is(.brand__logo--white, .brand__name--white), .header--clear :is(.brand__logo--white, .brand__name--white) { display: block; }
 .nav-list { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-xl); }
 .nav-link { font-size: var(--text-sm); text-decoration: none; color: var(--color-ink-2); padding-block: var(--space-xs); transition: color var(--dur-micro); }
 .header--dark .nav-link { color: var(--color-dark-ink-2); }

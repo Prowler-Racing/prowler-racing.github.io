@@ -184,7 +184,7 @@ export function useMotion() {
       });
     });
 
-    // What plays on arrival: as the loading screen lifts, or at once without one.
+    // What plays on arrival: as the loading screen clears, or at once without one.
     const enter = () => ctx.add(() => {
       // Header settles in
       gsap.from(".header__inner > *", {
@@ -247,7 +247,7 @@ export function useMotion() {
     const opening = loader();
     if (opening) {
       lenis.stop();
-      const waiting = ".header__inner, .hero__heading"; // unseen under the lifting panels until their own entrance
+      const waiting = ".header__inner, .hero__heading"; // kept back while the car appears, until their own entrance
       ctx.add(() => gsap.set(waiting, { opacity: 0 }));
       opening.then(() => {
         if (gone) return;

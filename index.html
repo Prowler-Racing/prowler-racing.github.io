@@ -10,26 +10,38 @@
          runs, it hides itself after 8 seconds. -->
     <style>
       .loader { position: fixed; inset: 0; z-index: 1000; overflow: hidden; animation: loader-off 0s 8s forwards; }
-      .loader__panel { position: absolute; top: 0; bottom: 0; width: calc(20% + 1px); background: oklch(16% 0.012 250); }
-      .loader__name, .loader__line { visibility: hidden; }
+      .loader__ground { position: absolute; inset: 0; background: oklch(16% 0.012 250); }
+      .loader__livery { position: absolute; visibility: hidden; }
       @keyframes loader-off { to { visibility: hidden; pointer-events: none; } }
       @media (prefers-reduced-motion: reduce) { .loader { display: none; } }
     </style>
   </head>
   <body>
     <div class="loader" id="loader" aria-hidden="true">
-      <div class="loader__panel" style="left: 0"></div>
-      <div class="loader__panel" style="left: 20%"></div>
-      <div class="loader__panel" style="left: 40%"></div>
-      <div class="loader__panel" style="left: 60%"></div>
-      <div class="loader__panel" style="left: 80%"></div>
-      <div class="loader__mark">
-        <div class="loader__name">Prowler Racing</div>
-        <div class="loader__line"></div>
-      </div>
+      <div class="loader__ground"></div>
+      <!-- the orange on the car, traced in the pixels of public/hero-poster.webp and cropped the way the film is;
+           retrace it if the hero film changes -->
+      <svg class="loader__livery" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+        <clipPath id="livery-wipe"><rect class="loader__wipe" x="220" y="440" width="1510" height="200" /></clipPath>
+        <g clip-path="url(#livery-wipe)">
+          <path d="M230 522.8 260 523 263.7 531.7 230 531.7Z M362.5 524.2 680 528.3 1044 532V541L680 537.3 368 533Z" />
+          <path d="M705 569.2 1160 573 1392 574 1381 582.7 1160 582 705 578.2Z M1512.5 574.5 1657.5 574.7Q1692 577 1721 583.5H1523.7Z" />
+          <path transform="translate(1040 480) scale(0.25)" fill-rule="evenodd" d="M16 153H320C500 130 700 90 880 68 1010 52 1120 35 1240 22 1285 18 1302 35 1300 58 1298 82 1280 95 1250 98L1212 105C1195 115 1195 135 1200 160 1212 215 1240 260 1270 295 1285 308 1305 310 1326 312 1290 335 1250 345 1180 352 1080 350 950 335 800 328L400 320 45 316C20 300 16 270 16 244Z M310 312 970 310C1000 290 1020 240 1045 170 1050 150 1045 140 1035 132L840 155C700 175 560 195 480 210 420 222 350 228 320 236 298 250 295 290 310 312Z" />
+        </g>
+        <ellipse class="loader__ring" pathLength="1" cx="557.8" cy="655.1" rx="75.4" ry="74.4" transform="rotate(-90 557.8 655.1)" />
+        <ellipse class="loader__ring" pathLength="1" cx="1456.6" cy="657.5" rx="76.8" ry="76.8" transform="rotate(-90 1456.6 657.5)" />
+      </svg>
     </div>
-    <!-- a link straight to a section skips it -->
-    <script>if (location.hash) document.getElementById("loader").remove();</script>
+    <!-- Plays on every load, from the top of the page, where the car is. A link straight to a section skips it, and so
+         does the back button, which returns to where you were. -->
+    <script>
+      if (location.hash || performance.getEntriesByType("navigation")[0]?.type === "back_forward") {
+        document.getElementById("loader").remove();
+      } else {
+        history.scrollRestoration = "manual";
+        addEventListener("pagehide", () => { history.scrollRestoration = "auto"; });
+      }
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

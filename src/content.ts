@@ -10,7 +10,7 @@ export const NAV = [
 ];
 
 export const HERO = {
-  heading: "Racing for the Bengal tiger",
+  heading: "Racing for the Bengal Tiger",
 };
 
 export const HONORS = {

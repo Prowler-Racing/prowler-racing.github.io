@@ -25,7 +25,12 @@ export default function Header() {
     <header className={`header ${dark ? 'header--dark' : ''} ${top && !open ? 'header--clear' : ''} ${hidden && !open ? 'header--hidden' : ''}`}>
       <div className="header__bar">
         <div className="header__inner">
-          <a className="brand" href="#top" aria-label="Prowler Racing home">Prowler Racing</a>
+          <a className="brand" href="#top" aria-label="Prowler Racing home">
+            <img className="brand__logo brand__logo--black" src={`${import.meta.env.BASE_URL}prowler-logo-black.png`} alt="" width="1082" height="427" />
+            <img className="brand__logo brand__logo--white" src={`${import.meta.env.BASE_URL}prowler-logo-white.png`} alt="" width="1082" height="427" />
+            <img className="brand__name brand__name--black" src={`${import.meta.env.BASE_URL}prowler-wordmark-black.svg`} alt="" width="7109" height="640" />
+            <img className="brand__name brand__name--white" src={`${import.meta.env.BASE_URL}prowler-wordmark-white.svg`} alt="" width="7109" height="640" />
+          </a>
           <nav aria-label="Primary">
             <ul id="primary-nav" className={`nav-list ${open ? 'open' : ''}`} onClick={() => setOpen(false)}>
               {NAV.map(n => <li key={n.href}><a className="nav-link" href={n.href}>{n.label}</a></li>)}
