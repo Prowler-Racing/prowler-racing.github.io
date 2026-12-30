@@ -5,8 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Prowler Racing — STEM racing team." />
     <title>Prowler Racing</title>
+    <!-- The loading screen is styled here so it is up before the stylesheet and script arrive. Its background is
+         --color-dark, written out because tokens.css is not loaded yet. src/lib/loader.ts plays it; if that never
+         runs, it hides itself after 8 seconds. -->
+    <style>
+      .loader { position: fixed; inset: 0; z-index: 1000; overflow: hidden; animation: loader-off 0s 8s forwards; }
+      .loader__panel { position: absolute; top: 0; bottom: 0; width: calc(20% + 1px); background: oklch(16% 0.012 250); }
+      .loader__name, .loader__line { visibility: hidden; }
+      @keyframes loader-off { to { visibility: hidden; pointer-events: none; } }
+      @media (prefers-reduced-motion: reduce) { .loader { display: none; } }
+    </style>
   </head>
   <body>
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader__panel" style="left: 0"></div>
+      <div class="loader__panel" style="left: 20%"></div>
+      <div class="loader__panel" style="left: 40%"></div>
+      <div class="loader__panel" style="left: 60%"></div>
+      <div class="loader__panel" style="left: 80%"></div>
+      <div class="loader__mark">
+        <div class="loader__name">Prowler Racing</div>
+        <div class="loader__line"></div>
+      </div>
+    </div>
+    <!-- a link straight to a section skips it -->
+    <script>if (location.hash) document.getElementById("loader").remove();</script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

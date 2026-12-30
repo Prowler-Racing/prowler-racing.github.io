@@ -21,11 +21,22 @@ html.lenis, html.lenis body { height: auto; }
 .split-line-mask { padding: 0.28em 0.14em 0.34em; margin: -0.28em -0.14em -0.34em; }
 .split-line, .split-word, .split-char { backface-visibility: hidden; }
 
+/* ── loading screen (backdrop and fallback in index.html, played by lib/loader.ts) ── */
+.loader__mark { position: absolute; inset: 0; display: grid; place-content: center; gap: var(--space-md); color: var(--color-dark-ink); }
+.loader__name { font-family: var(--font-display); font-size: clamp(1.75rem, 3vw, 3rem); font-weight: 700; line-height: 1.2; letter-spacing: var(--tracking-display); white-space: pre; }
+.loader__name span { display: inline-block; white-space: pre; }
+.loader__line { visibility: visible; height: var(--space-3xs); background: var(--color-accent); transform: scaleX(0); transform-origin: left; }
+
 /* ── header ───────────────────────────────────────────── */
 .header { position: fixed; inset: 0 0 auto 0; z-index: var(--z-sticky-nav); transition: transform var(--dur-long) var(--ease-out); }
 .header--hidden { transform: translateY(-100%); }
 .header__bar { height: var(--header-h); background: var(--color-paper); color: var(--color-ink); border-bottom: var(--rule-hair) solid var(--color-rule); transition: background-color var(--dur-short), border-color var(--dur-short), color var(--dur-short); }
 .header--dark .header__bar { background: var(--color-dark); color: var(--color-dark-ink); border-color: transparent; }
+/* at the top of the page the film runs behind the bar, with a soft shade so the links stay readable */
+.header::before { content: ""; position: absolute; inset: 0 0 auto; height: 180%; z-index: -1; background: linear-gradient(180deg, color-mix(in oklab, var(--color-dark) 80%, transparent), color-mix(in oklab, var(--color-dark) 45%, transparent) 50%, transparent); opacity: 0; transition: opacity var(--dur-short); pointer-events: none; }
+.header--clear::before { opacity: 1; }
+.header--clear .header__bar { background: transparent; }
+.header--clear .nav-link { color: var(--color-dark-ink); }
 .header__inner { max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); height: 100%; display: flex; align-items: center; justify-content: space-between; }
 .brand { font-family: var(--font-display); font-weight: 700; font-size: var(--text-lg); letter-spacing: var(--tracking-display); text-decoration: none; }
 .nav-list { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-xl); }
@@ -47,9 +58,9 @@ html.lenis, html.lenis body { height: auto; }
 .hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* shades the headline (parts of the film are bright), then melts the film into the colour .slide starts from: keep the two the same */
 .hero::after { content: ""; position: absolute; inset: 30% 0 0; background: linear-gradient(180deg, transparent, color-mix(in oklab, var(--color-asphalt) 22%, transparent) 30%, color-mix(in oklab, var(--color-asphalt) 62%, transparent) 62%, color-mix(in oklab, var(--color-asphalt) 92%, transparent) 86%, var(--color-asphalt) 97%); pointer-events: none; }
-.hero__content { position: absolute; z-index: 1; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; grid-template-areas: ". badge" ". ." "heading ."; gap: var(--space-lg); padding: var(--space-4xl) var(--space-lg) var(--space-xl); pointer-events: none; }
+.hero__content { position: absolute; z-index: 1; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; grid-template-areas: ". badge" ". ." "heading ."; gap: var(--space-lg); padding: var(--space-4xl) max(var(--gutter), (100% - var(--container)) / 2 + var(--gutter)) var(--space-xl); pointer-events: none; }
 .hero__text { grid-area: heading; align-self: end; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-md); pointer-events: auto; }
-.hero__heading { align-self: stretch; font-size: clamp(2.75rem, 8vw, 8rem); line-height: 0.95; font-weight: 700; letter-spacing: -0.04em; max-width: 7em; text-wrap: balance; }
+.hero__heading { align-self: stretch; font-size: clamp(2.5rem, 5.75vw, 6rem); line-height: 0.95; font-weight: 700; letter-spacing: -0.04em; max-width: 7em; text-wrap: balance; }
 
 /* ── car slide: sticky wordmark, car drives over it ───── */
 .slide { position: relative; background: linear-gradient(180deg, var(--color-asphalt) 0, var(--color-ember) 24%, var(--color-paper) 65%); padding-bottom: var(--space-2xl); color: var(--color-dark-ink); }
@@ -176,7 +187,7 @@ html.lenis, html.lenis body { height: auto; }
 @media (max-width: 40rem) {
   :root { --header-h: 64px; }
   .hero__text { grid-area: 3 / 1 / 4 / -1; }
-  .hero__heading { font-size: 11.5vw; max-width: none; }
+  .hero__heading { font-size: 10vw; max-width: none; }
   /* a 16:9 film filling a tall screen would crop off most of the car, so it sits in a band whose edges fade out */
   .hero__video { top: 24%; height: auto; aspect-ratio: 4 / 3; mask-image: linear-gradient(180deg, transparent, black 22%, black 68%, transparent); }
   .hero__content { padding-top: var(--space-3xl); padding-bottom: var(--space-lg); }

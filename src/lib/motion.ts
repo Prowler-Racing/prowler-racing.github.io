@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
+import { loader } from "./loader";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -32,6 +33,8 @@ const prepare = (targets: gsap.TweenTarget, props: string) => {
  */
 export function useMotion() {
   useLayoutEffect(() => {
+    // The page is built after the browser looks for the #section in the address, so go there now.
+    if (location.hash && scrollY === 0) document.getElementById(location.hash.slice(1))?.scrollIntoView();
     if (reduced()) return;
 
     const lenis = new Lenis({ lerp: 0.2, wheelMultiplier: 1.15, anchors: { offset: -80 } });
@@ -44,38 +47,6 @@ export function useMotion() {
     const played = new WeakSet<Element>();
 
     const ctx = gsap.context(() => {
-      // Header settles in
-      gsap.from(".header__inner > *", {
-        y: -14,
-        opacity: 0,
-        filter: blur(5),
-        duration: 1,
-        ease: "expo.out",
-        stagger: 0.08,
-        delay: 0.1,
-        onStart() {
-          prepare(this.targets(), "transform, opacity, filter");
-        },
-        onComplete() {
-          sharpen(this.targets());
-        },
-      });
-      gsap.from(".nav-link", {
-        y: -10,
-        opacity: 0,
-        filter: blur(4),
-        duration: 0.9,
-        ease: "expo.out",
-        stagger: 0.06,
-        delay: 0.25,
-        onStart() {
-          prepare(this.targets(), "transform, opacity, filter");
-        },
-        onComplete() {
-          sharpen(this.targets());
-        },
-      });
-
       gsap.utils.toArray<HTMLElement>('[data-reveal="lines"]').forEach((el) => {
         const delay = Number(el.dataset.delay ?? 0);
         SplitText.create(el, {
@@ -94,30 +65,6 @@ export function useMotion() {
               scrollTrigger: { trigger: el, start: "top 98%", once: true },
               onStart() {
                 prepare(this.targets(), "transform, filter");
-              },
-              onComplete() {
-                played.add(el);
-                sharpen(this.targets());
-              },
-            }),
-        });
-      });
-
-      gsap.utils.toArray<HTMLElement>('[data-reveal="rise"]').forEach((el) => {
-        SplitText.create(el, {
-          type: "lines",
-          linesClass: "split-line",
-          autoSplit: true,
-          onSplit: (self) =>
-            played.has(el) ? undefined : gsap.from(self.lines, {
-              y: "0.3em",
-              opacity: 0,
-              duration: 1.2,
-              ease: "power3.out",
-              stagger: 0.14,
-              delay: 0.3,
-              onStart() {
-                prepare(this.targets(), "transform, opacity");
               },
               onComplete() {
                 played.add(el);
@@ -237,7 +184,81 @@ export function useMotion() {
       });
     });
 
+    // What plays on arrival: as the loading screen lifts, or at once without one.
+    const enter = () => ctx.add(() => {
+      // Header settles in
+      gsap.from(".header__inner > *", {
+        y: -14,
+        opacity: 0,
+        filter: blur(5),
+        duration: 1,
+        ease: "expo.out",
+        stagger: 0.08,
+        delay: 0.1,
+        onStart() {
+          prepare(this.targets(), "transform, opacity, filter");
+        },
+        onComplete() {
+          // a leftover transform here would trap the phone menu inside the nav
+          gsap.set(this.targets(), { clearProps: "all" });
+        },
+      });
+      gsap.from(".nav-link", {
+        y: -10,
+        opacity: 0,
+        filter: blur(4),
+        duration: 0.9,
+        ease: "expo.out",
+        stagger: 0.06,
+        delay: 0.25,
+        onStart() {
+          prepare(this.targets(), "transform, opacity, filter");
+        },
+        onComplete() {
+          sharpen(this.targets());
+        },
+      });
+
+      gsap.utils.toArray<HTMLElement>('[data-reveal="rise"]').forEach((el) => {
+        SplitText.create(el, {
+          type: "lines",
+          linesClass: "split-line",
+          autoSplit: true,
+          onSplit: (self) =>
+            played.has(el) ? undefined : gsap.from(self.lines, {
+              y: "0.3em",
+              opacity: 0,
+              duration: 1.2,
+              ease: "power3.out",
+              stagger: 0.14,
+              delay: 0.15,
+              onStart() {
+                prepare(this.targets(), "transform, opacity");
+              },
+              onComplete() {
+                played.add(el);
+                sharpen(this.targets());
+              },
+            }),
+        });
+      });
+    });
+    let gone = false;
+    const opening = loader();
+    if (opening) {
+      lenis.stop();
+      const waiting = ".header__inner, .hero__heading"; // unseen under the lifting panels until their own entrance
+      ctx.add(() => gsap.set(waiting, { opacity: 0 }));
+      opening.then(() => {
+        if (gone) return;
+        lenis.start();
+        ctx.add(() => gsap.set(waiting, { opacity: 1 }));
+        enter();
+      });
+    } else enter();
+
     return () => {
+      gone = true;
       ctx.revert();
       gsap.ticker.remove(tick);
       lenis.destroy();

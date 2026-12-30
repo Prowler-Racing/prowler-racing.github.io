@@ -3,6 +3,7 @@ import { NAV } from '../content'
 
 export default function Header() {
   const [dark, setDark] = useState(true)
+  const [top, setTop] = useState(true)
   const [hidden, setHidden] = useState(false)
   const [open, setOpen] = useState(false)
 
@@ -11,6 +12,7 @@ export default function Header() {
     const onScroll = () => {
       const y = scrollY
       setDark(y < innerHeight - 96)
+      setTop(y <= 160)
       setHidden(y > last && y > 160)
       last = y
     }
@@ -20,7 +22,7 @@ export default function Header() {
   }, [])
 
   return (
-    <header className={`header ${dark ? 'header--dark' : ''} ${hidden && !open ? 'header--hidden' : ''}`}>
+    <header className={`header ${dark ? 'header--dark' : ''} ${top && !open ? 'header--clear' : ''} ${hidden && !open ? 'header--hidden' : ''}`}>
       <div className="header__bar">
         <div className="header__inner">
           <a className="brand" href="#top" aria-label="Prowler Racing home">Prowler Racing</a>
