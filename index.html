@@ -5,14 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Prowler Racing — STEM racing team." />
     <title>Prowler Racing</title>
-    <!-- The loading screen is styled here so it is up before the stylesheet and script arrive. Its background is
-         --color-dark, written out because tokens.css is not loaded yet. src/lib/loader.ts plays it; if that never
-         runs, it hides itself after 8 seconds. -->
+    <link rel="preload" as="image" href="/hero-poster.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/prowler-logo-white.png" />
+    <link rel="preload" as="image" href="/prowler-wordmark-white.svg" />
+    <!-- The loading screen draws from here alone, so it is moving before the script arrives however slow the network;
+         src/lib/loader.ts only clears it. Its colours are --color-dark and --color-accent, and its box is that of
+         .hero__video at the top of the page: keep them the same. Once drawn, the wheels turn until the page is ready. -->
     <style>
-      .loader { position: fixed; inset: 0; z-index: 1000; overflow: hidden; animation: loader-off 0s 8s forwards; }
+      .loader { position: fixed; inset: 0; z-index: 1000; overflow: hidden; }
       .loader__ground { position: absolute; inset: 0; background: oklch(16% 0.012 250); }
-      .loader__livery { position: absolute; visibility: hidden; }
-      @keyframes loader-off { to { visibility: hidden; pointer-events: none; } }
+      .loader__livery { position: absolute; top: 0; left: 0; width: 100%; height: 100svh; fill: oklch(74% 0.182 55); }
+      .loader__wipe { transform-origin: 220px 0; animation: loader-wipe 0.9s cubic-bezier(0.65, 0, 0.35, 1) both; }
+      .loader__ring { fill: none; stroke: oklch(74% 0.182 55); stroke-width: 5.5; stroke-dasharray: 1; animation: loader-ring 0.6s 0.25s cubic-bezier(0.65, 0, 0.35, 1) both, loader-wait 1.4s 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+      .loader__ring + .loader__ring { animation-delay: 0.45s, 1.4s; }
+      @keyframes loader-wipe { from { transform: scaleX(0); } }
+      @keyframes loader-ring { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+      @keyframes loader-wait { 0% { stroke-dashoffset: 0; } 50% { stroke-dashoffset: -1; } 50.01% { stroke-dashoffset: 1; } 100% { stroke-dashoffset: 0; } }
+      @media (max-width: 40rem) { .loader__livery { top: 24svh; height: auto; aspect-ratio: 4 / 3; } }
       @media (prefers-reduced-motion: reduce) { .loader { display: none; } }
     </style>
   </head>

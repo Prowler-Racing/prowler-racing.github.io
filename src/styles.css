@@ -21,10 +21,6 @@ html.lenis, html.lenis body { height: auto; }
 .split-line-mask { padding: 0.28em 0.14em 0.34em; margin: -0.28em -0.14em -0.34em; }
 .split-line, .split-word, .split-char { backface-visibility: hidden; }
 
-/* ── loading screen (backdrop and fallback in index.html, played by lib/loader.ts) ── */
-.loader__livery { fill: var(--color-accent); }
-.loader__ring { fill: none; stroke: var(--color-accent); stroke-width: 5.5; stroke-dasharray: 1; }
-
 /* ── header ───────────────────────────────────────────── */
 .header { position: fixed; inset: 0 0 auto 0; z-index: var(--z-sticky-nav); transition: transform var(--dur-long) var(--ease-out); }
 .header--hidden { transform: translateY(-100%); }
